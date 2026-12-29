@@ -1,0 +1,6 @@
+name: freehand-ple-v2
+model_api: google-cloud/gemini-4-neon
+install: /usr/bin/python3 -B -c "import websockets; assert websockets.__version__ == '15.0.1'"
+serve: /usr/bin/python3 -B {src}/serve.py
+env:
+  FREEHAND_PLE_REVIEW_MODE: "independent"

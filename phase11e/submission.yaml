@@ -1,0 +1,7 @@
+name: freehand-ple-v2
+model_api: openai-compatible/gpt-6.3-astra
+model_base_url: https://llm.example.org/v1
+install: /usr/bin/python3 -B -c "import websockets; assert websockets.__version__ == '15.0.1'"
+serve: /usr/bin/python3 -B {src}/serve.py
+env:
+  FREEHAND_PLE_REASONING_EFFORT: "high"
