@@ -179,12 +179,13 @@ save('03-failures')
 canvas(675,navy)
 for i in range(720,1200,32):line(i,0,i,675,'#1E4056',1)
 for j in range(0,675,32):line(720,j,1200,j,'#1E4056',1)
-text(60,74,'FARRZ–PLE     /     ENGINEERING AGENTS',19,sea,True)
-for i,s in enumerate(['A passing check','can still answer','the wrong question']):
-    text(56,204+i*76,s,60,white if i<2 else gold,True,w=640)
+text(60,74,'FARRZ–PLE     /     FROM FREEHAND TO G7',19,sea,True)
+for i,s in enumerate(['What','Engineering','Agents Miss']):
+    text(55,177+i*95,s,87,white if i<2 else gold,True,w=627)
 line(60,460,626,460,'#416077')
-text(60,512,'From FreeHand to G7',29,white,True)
-text(60,569,'Two models across 29 public tasks',23,'#C7DBE4')
+text(60,512,'Two models. 29 engineering tasks.',28,white,True)
+text(60,565,'27 of 58 results scored below 0.40',24,'#C7DBE4')
+text(60,599,'despite passing the agents’ own checks.',24,'#C7DBE4')
 for j in range(4):
     y=132+115*j
     for x in range(851,1100,43):
