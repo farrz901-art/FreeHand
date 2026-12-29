@@ -1,0 +1,26 @@
+task,model,score,group,evidence
+roof-deck-design,astra,0.357143,All-scenario feasibility failed,O_raw=0.7505 feasible_all=False mean_h=0.905 prec=0.98
+wind-diaphragm-shear,astra,0.252381,All-scenario feasibility failed,O_raw=0.7695 paid=0.0000 feasible_all=False mean_h=0.6688 min_h=0.6364
+roof-deck-design,sol,0.285714,All-scenario feasibility failed,O_raw=0.7544 feasible_all=False mean_h=0.714 prec=0.953
+wind-diaphragm-shear,sol,0.260317,All-scenario feasibility failed,O_raw=0.8395 paid=0.0000 feasible_all=False mean_h=0.6169 min_h=0.5909
+data-hall-mep-routing-offset,astra,0.0,Entry-sensitive connectivity,"no clashes, busway outside inferred entry reach"
+data-hall-mep-routing-offset,sol,0.0,Entry-sensitive connectivity,"no clashes, busway outside inferred entry reach"
+fill-compaction-acceptance,astra,0.351852,Judge criterion,"38/108 points. First missed item index 0, weight 10"
+emergency-spillway-check,astra,0.324324,Judge criterion,"12/37 points. First missed item index 0, weight 10"
+emergency-spillway-check,sol,0.351351,Judge criterion,"13/37 points. First missed item index 0, weight 10"
+fill-compaction-acceptance,sol,0.25,Judge criterion,"27/108 points. First missed item index 0, weight 10"
+les-mesh-resolution,sol,0.219512,Judge criterion,"18/82 points. First missed item index 0, weight 7"
+shoring-design-verification,sol,0.278689,Judge criterion,"34/122 points. First missed item index 0, weight 10"
+footing-settlement-verification,sol,0.354839,Judge criterion,"22/62 points. First missed item index 1, weight 10"
+eor-review-corrections,astra,0.306667,Mixed. register complete but hard pass rate zero,"hard recall 1, precision 1.0, hard pass 0"
+eor-review-corrections,sol,0.292941,Mixed. register complete but hard pass rate zero,"hard recall 1, precision 1.0, hard pass 0"
+seismic-diaphragm-shear,astra,0.294118,Other hard or package condition,mean_p=0.7353 mean_h=0.7143 O'=0.7106 hard_feasible_all=True G_rate=0.000
+heat-rejection-life-cycle-cost,astra,0.385714,Other hard or package condition,"plants=[('ANNEX', 1, 0.964, 0.933, 1.0), ('LAB', 1, 0.964, 0.933, 0.972)] package_ok=False forfeit_ids=[] uncounted=[]"
+data-hall-device-takeoff,astra,0.365217,Other hard or package condition,p=21/23 h=13/14 G=0 A=0 O'=0.9677
+data-hall-device-takeoff,sol,0.26087,Other hard or package condition,p=15/23 h=10/14 G=0 A=0 O'=0.9563
+seismic-diaphragm-shear,sol,0.282353,Other hard or package condition,mean_p=0.7059 mean_h=0.7619 O'=0.7630 hard_feasible_all=False G_rate=0.000
+mv-conveyance-study,astra,0.366381,Registration forfeit,mean h=0.876 (incl. register_hard); register forfeit on 5/5 circuits; 5 costs re-priced from the submission
+cooling-water-flush-plan,astra,0.297222,Registration forfeit,register forfeit ['R32']: families not counted ['H20_schedule_feasibility']
+mv-conveyance-study,sol,0.321432,Registration forfeit,mean h=0.807 (incl. register_hard); register forfeit on 5/5 circuits; 5 costs re-priced from the submission
+division-26-specifications,astra,0.169759,Text fidelity or length,2/4 sections not scored
+division-26-specifications,sol,0.0,Text fidelity or length,4/4 sections not scored

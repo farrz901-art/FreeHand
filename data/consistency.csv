@@ -1,0 +1,6 @@
+control,n,consistent,disagreement,revision_gap
+valid,29,29,0,0
+wrong,29,0,29,0
+copied_error,29,29,0,0
+stale,29,0,0,29
+no_source,29,0,0,0

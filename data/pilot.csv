@@ -1,0 +1,3 @@
+group,n,trials,gains,mean_delta
+all,6,9,2,0.0212885
+without_estimate,5,8,1,-0.017932

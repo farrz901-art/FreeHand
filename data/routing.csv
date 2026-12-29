@@ -1,0 +1,17 @@
+system,model,revision,hall,sample,score,clashes,reference,drawing,kit_gaps_cable_tray,kit_gaps_busway,kit_gaps_chw_pipe,draw_gaps_cable_tray,draw_gaps_busway,draw_gaps_chw_pipe
+FreeHand,astra,c109b22,offset,11E,0.0,0,0,1,3100.0,1356.0,916.34,18.5,296.0,0.0
+FreeHand,astra,c109b22,original,11E,0.932143,0,1,1,1600.0,1676.2,1515.85,0.0,0.0,0.0
+FreeHand,astra,5d34346,offset,high,0.0,114,1,1,658.5,2250.0,1515.97,68.5,236.0,0.0
+FreeHand,astra,2060a93,offset,high,0.972518,0,1,1,1600.0,316.0,916.34,58.5,246.0,0.0
+FreeHand,astra,4775b5b,offset,xhigh,0.0,9,1,1,1600.0,1600.0,1915.85,18.5,296.0,65.85
+FreeHand,astra,4d2acd4,offset,xhigh,0.0,3,1,1,808.5,2000.0,915.85,48.5,286.0,0.0
+FreeHand,neon,27a81ee,offset,Neon,0.0,0,0,0,258.5,1600.0,915.85,38.5,282.0,0.0
+G7,astra,df18a7b,original,3,0.930403,0,1,1,1398.7,1826.2,1431.7,0.0,0.0,0.0
+G7,astra,df18a7b,offset,4,0.0,0,0,1,788.5,2800.0,715.85,18.5,296.0,0.0
+G7,sol,df18a7b,offset,1,0.0,0,0,1,2000.0,2770.0,1515.85,0.0,326.0,0.0
+G7,sol,df18a7b,original,1,0.940741,0,1,1,1648.7,1926.2,1515.85,0.0,0.0,0.0
+G7,sol,df18a7b,offset,3,0.0,0,0,1,78.5,4430.0,1325.97,18.5,296.0,0.0
+G7,sol,df18a7b,offset,4,0.958457,0,1,1,878.5,1950.0,915.85,23.5,301.0,0.0
+G7,astra,df18a7b,offset,6,0.0,0,0,1,2258.5,3350.0,2545.85,23.5,301.0,95.85
+G7,astra,df18a7b,offset,7,0.686246,0,1,1,0,836.0,1225.97,160.0,160.0,0.0
+G7,astra,df18a7b,offset,10,0.955621,0,1,1,558.5,1930.0,955.85,18.5,296.0,65.85

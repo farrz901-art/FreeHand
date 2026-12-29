@@ -1,0 +1,15 @@
+model,review,n,zero,below_040,mean
+astra,all,29,1,13,0.52106
+astra,APPROVE,13,0,5,0.493058
+astra,REVISE,15,1,8,0.513399
+astra,skipped,1,0,0,1.0
+sol,all,29,2,14,0.459117
+sol,APPROVE,10,0,6,0.405953
+sol,REVISE,16,2,8,0.438213
+sol,UNKNOWN,2,0,0,0.816536
+sol,skipped,1,0,0,0.61039
+both,all,58,3,27,0.490089
+both,APPROVE,23,0,11,0.455186
+both,REVISE,31,3,16,0.474593
+both,UNKNOWN,2,0,0,0.816536
+both,skipped,2,0,0,0.805195
