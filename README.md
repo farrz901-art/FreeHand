@@ -1,6 +1,14 @@
 # FreeHand for PLE
 
-**Research archive · Building Reliable Engineering Agents**
+**Looking for the competition harness?** [Run farrz-ple on one task](https://github.com/farrz901-art/farrz-ple#run-one-task). This repository contains the earlier FreeHand prototypes and the evidence behind our design decisions.
+
+**To reproduce the analysis locally**, use Python 3.11 or newer. The script reads the published tables and runs offline checks without Docker, API keys or model calls.
+
+```bash
+git clone https://github.com/farrz901-art/FreeHand.git
+cd FreeHand
+python3 -I -B experiments/reproduce.py
+```
 
 How do you tell whether an agent checked the design it actually handed over? We followed that question from a single-shell experiment to [farrz-ple](https://github.com/farrz901-art/farrz-ple), our separate competition implementation. This repository preserves the early code, experiments that changed our approach and results that got worse.
 
@@ -42,13 +50,7 @@ The early archive includes four abnormal stops. G7 retains first normal completi
 
 ## Reproduce the offline analysis
 
-Run from this directory with Python 3.11 or newer. No API key, model, task container or network access is needed.
-
-```sh
-python -I -B experiments/reproduce.py
-```
-
-This verifies 22 CSVs, recomputes the disclosed comparisons, reconciles study controls and exercises parts of the archived Phase 49 logic. To check the current parser against all 14 synthetic prompts, place the competition checkout beside this directory and run the optional command in the [control guide](CONTROLS.md). The [experiment guide](EXPERIMENTS.md) explains how to rebuild the figures.
+The command at the top of this page verifies 22 CSVs, recomputes the disclosed comparisons, reconciles study controls and exercises parts of the archived Phase 49 logic. To check the current parser against all 14 synthetic prompts, place the competition checkout beside this directory and run the optional command in the [control guide](CONTROLS.md). The [experiment guide](EXPERIMENTS.md) explains how to rebuild the figures.
 
 <details>
 <summary><strong>Recovery budget and additional attempts</strong></summary>
