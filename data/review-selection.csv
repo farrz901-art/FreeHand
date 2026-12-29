@@ -1,0 +1,13 @@
+revision,heading,seconds,full,short,skipped
+R,explicit,1800,0,0,56
+R,native,1800,0,0,56
+R,native,560,0,0,56
+R,plain,1800,0,0,56
+B,explicit,1800,0,0,56
+B,native,1800,0,0,56
+B,native,560,0,0,56
+B,plain,1800,0,0,56
+G,explicit,1800,0,56,0
+G,native,1800,0,24,32
+G,native,560,0,24,32
+G,plain,1800,0,1,55

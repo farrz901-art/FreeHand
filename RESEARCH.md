@@ -2,6 +2,8 @@
 
 [Design history](EVOLUTION.md) · [Reproduction guide](EXPERIMENTS.md) · [Selection and limitations](LIMITATIONS.md)
 
+The G7 development solver and reviewer used GPT-6.3 Astra or GPT-6.2 Sol via SIWC. The rubric judge was GPT-6.2 Sol Medium via SIWC. See [controlled experiments](CONTROLS.md) for generator detection, review triggers and revision tracking.
+
 ## 1. Which version did the agent check?
 
 FreeHand 11E automatically observed 60 saves across 15 programmatically checked tasks. Fourteen tasks had different first and last saved versions. Of 37,108,088 reported tokens for those tasks, 22,720,379 came after the first save turn. A saved file can still be a partial generator. We used that observation to investigate file versions. The records cannot tell us how much later work was avoidable.
@@ -64,7 +66,7 @@ G7 Astra versus Sol gave 20 wins, four ties and five losses. The gap was 0.00163
 
 ![Outcomes by grading method and one recorded finding per low result](figures/03-failures.png)
 
-Among 58 results, 16 were below 0.30, 27 below 0.40 and 35 below 0.50. Of the 23 approvals, the corresponding counts were four, eleven and seventeen. We assigned one documented finding to each result below 0.40. Findings are descriptive and can coexist. For rubric-only work, the cited item is the first missed item in the record. A judge comment does not independently establish a physical fact. [Review outcomes](data/review.csv) · [Findings](data/failure-groups.csv)
+The [paired counts](data/low-overlap.csv) show 11 tasks with both models below 0.40, five with one below and 13 with neither below. Among 58 results, 16 were below 0.30, 27 below 0.40 and 35 below 0.50. Of the 23 approvals, the corresponding counts were four, eleven and seventeen. We assigned one documented finding to each result below 0.40. Findings are descriptive and can coexist. For rubric-only work, the cited item is the first missed item in the record. A judge comment does not independently establish a physical fact. [Review outcomes](data/review.csv) · [Findings](data/failure-groups.csv)
 
 ## 4. How much did completion cost?
 

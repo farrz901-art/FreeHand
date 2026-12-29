@@ -113,9 +113,65 @@ def summarize():
     print("29-task aggregates include four withheld tasks. They cannot be fully reconstructed here.")
 
 
+def controls(entry):
+    expected = {"R": 5, "B": 5, "G": 10}
+    for rev, n in expected.items():
+        tests = [r for r in rows("generator-tests") if r["revision"] == rev]
+        check(len({x["case"] for x in tests}) == len(tests) == 14, "generator cases")
+        hits = sum((x["generator"], x["replay"]) == (x["expected_generator"],
+                   x["expected_replay"]) for x in tests)
+        check(hits == n, rev)
+        print(f"Generator and replay recognition | {rev} {hits}/14")
+    if entry:
+        import runpy
+        path = entry / "brief.py"
+        check(hashlib.sha256(path.read_bytes()).hexdigest() ==
+              "b440ca1a92c24a729b4d0cca9584db7417303a29a7f62c5d26e376ef62c8564e",
+              "unexpected brief.py revision")
+        parse = runpy.run_path(str(path))["requirements"]
+        for r in rows("generator-tests"):
+            if r["revision"] == "G":
+                got = parse(r["instruction"])
+                check(all(str(bool(got[k])) == r[k] for k in ["generator", "replay"]), r["case"])
+        print("G7 source replay | all 14 observed decisions reproduced")
+
+    by_heading = {(v["revision"], v["heading"]): int(v["short"])
+                  for v in rows("review-selection") if v["seconds"] == "1800"}
+    for rev, counts in [("R", [0, 0, 0]), ("B", [0, 0, 0]), ("G", [1, 24, 56])]:
+        check([by_heading[rev, h] for h in ("plain", "native", "explicit")] == counts, rev)
+    variants = rows("revision-tests")
+    check(len(variants) == 392 and len({r["id"] for r in variants}) == 56, "revision pool")
+    for mode in ("current", "incomplete", "omitted", "bound", "source_missing", "legal", "fix"):
+        bucket = [x for x in variants if x["mode"] == mode]
+        check(len({x["id"] for x in bucket}) == 56, mode)
+        for x in bucket:
+            check(x["initial_pass"] == str(mode in {"incomplete", "omitted", "bound", "legal"}), mode)
+            if mode in {"bound", "omitted"}:
+                check(x["stale_flag"] == ("1" if mode == "bound" else "0"), mode)
+            if mode == "fix":
+                check(x["rerun_pass"] == "True", mode)
+    print("Supplied checks | 392 cases, stale evidence flagged for 56 declared and 0 omitted dependencies")
+    pairs = rows("low-overlap")
+    keys = ["both_low", "astra_only_low", "sol_only_low", "neither_low"]
+    counts = [sum(int(x[k]) for x in pairs) for k in keys]
+    check(counts == [11, 2, 3, 13], "paired outcomes")
+    for r in pairs:
+        a, b, c, d = [int(r[k]) for k in keys]
+        check(a + b + c + d == int(r["tasks"]), r["mode"])
+        group = {"checks": "program", "checks-judge": "hybrid", "rubric": "rubric"}[r["mode"]]
+        by_model = {v["model"]: int(v["below_040"]) for v in rows("scores") if v["group"] == group}
+        check((a+b, a+c) == (by_model["astra"], by_model["sol"]), group)
+    print("Paired low scores | both, Astra only, Sol only, neither", counts)
+
+
 if __name__ == "__main__":
     for line in (ROOT / "data/SHA256SUMS").read_text().splitlines():
         digest, filename = line.split("  ", 1)
         check(hashlib.sha256((ROOT / "data" / filename).read_bytes()).hexdigest() == digest, filename)
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--entry", type=Path, help="Optional matching farrz-ple checkout")
+    args = parser.parse_args()
     summarize()
+    controls(args.entry)
     decisions()

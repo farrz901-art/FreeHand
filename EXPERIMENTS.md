@@ -10,9 +10,9 @@ Use Python 3.11 or newer. Run from the repository root. The first command uses o
 python -I -B experiments/reproduce.py
 ```
 
-It verifies the 18 CSV checksums, matches historical rows to the paired file, recomputes three comparison groups per model, totals the controlled omission cases, checks the geometry and text summaries, and reconciles the recorded recovery endpoints. It then imports the Phase 49 decision engine and readback ledger. Four fictional fields cross five conditions each. Two simulated application lookups distinguish matching and mismatched record IDs. No archived solver or arbitrary generated task script runs.
+It verifies the 22 CSV checksums, matches historical rows to the paired file, recomputes three comparison groups per model, totals the controlled omission cases, checks the geometry and text summaries, and reconciles the recorded recovery endpoints. It then imports the Phase 49 decision engine and readback ledger. Four fictional fields cross five conditions each. Two simulated application lookups distinguish matching and mismatched record IDs. No archived solver or arbitrary generated task script runs.
 
-With Pillow 10 or newer and Segoe UI or DejaVu Sans available, this optional command overwrites the four rendered PNGs in this archive.
+With Pillow 10 or newer and Segoe UI and Consolas or the DejaVu Sans and Mono fonts available, this optional command overwrites the four rendered PNGs in this archive.
 
 ```sh
 python -I -B experiments/figures.py
@@ -42,6 +42,17 @@ CSV files use UTF-8. Model labels astra and sol refer to G7 unless a system or r
 | [usage](data/usage.csv) | One G7 model and scope. Normal includes 29 selected results. Through settlement includes interruptions up to completion. All adds targeted attempts. Input includes cached tokens. The total also includes output and accepted judge usage. |
 | [recovery](data/recovery.csv) | Per-model attempt cap, cumulative attempts, normal completions, tokens, unresolved counts and mean over 29. The first measured-or-zero value repeats the fixed first-pass sensitivity comparison. |
 | [review](data/review.csv) | Counts and final scores by intermediate decision. The all and both rows overlap the detail rows. |
+
+### Paired and synthetic controls
+
+See [the control guide](CONTROLS.md) for the optional parser replay and study design.
+
+| File | Unit and interpretation |
+|---|---|
+| [low-overlap](data/low-overlap.csv) | One scoring method across 29 paired first completions. Low means strictly below 0.40. Each task contributes to one of four mutually exclusive columns. |
+| [generator-tests](data/generator-tests.csv) | One synthetic instruction and harness revision. Compare both generator and positional replay booleans to their expected labels. |
+| [review-selection](data/review-selection.csv) | One set of 56 simulated Word memos per revision, heading and time budget. Plain means case review, explicit means acceptance, native means original topic. |
+| [revision-tests](data/revision-tests.csv) | One synthetic case under one of seven modes. The flag counts stale markers, including those after a failed check. Use bound versus omitted to isolate source registration. Blank retry fields mean the observation does not apply. |
 
 ### Historical experiments
 
