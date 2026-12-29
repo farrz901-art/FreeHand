@@ -16,7 +16,7 @@ A task may ask the agent to submit a program that writes an IFC building model t
 
 The G7 parser missed three requests involving the path first, passive wording or quoted filenames. One false positive confused an unrelated converter with the deliverable. This test measures classification. It executes no generated program and cannot establish a gain in routing quality. [All 42 observations](data/generator-tests.csv)
 
-To test G directly, check out the [competition revision](https://github.com/farrz901-art/farrz-ple/tree/b3e262b15063276792fa9aa1c841ee70169dba6a) as a sibling directory and run the following from the archive root.
+To test G directly, check out the [competition revision](https://github.com/farrz901-art/farrz-ple/tree/174b4ce42b91d7227e9a0f3cf7af9da20a74eb46) as a sibling directory and run the following from the archive root.
 
 ```sh
 python -I -B experiments/reproduce.py --entry ../farrz-ple

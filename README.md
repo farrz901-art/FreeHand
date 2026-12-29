@@ -5,8 +5,8 @@
 **To reproduce the analysis locally**, use Python 3.11 or newer. The script reads the published tables and runs offline checks without Docker, API keys or model calls.
 
 ```bash
-git clone https://github.com/farrz901-art/FreeHand.git
-cd FreeHand
+git clone https://github.com/farrz901-art/Ple-Freehand-farrz.git
+cd Ple-Freehand-farrz
 python3 -I -B experiments/reproduce.py
 ```
 
@@ -70,10 +70,14 @@ We recorded 91 G7 attempts. Reaching 29 normal results per model required 45 Ast
 
 These hashes identify the original development revisions. This archive has a separate Git history. See [11E origins](phase11e/ORIGINS.md), [49 origins](phase49/ORIGINS.md), [Microsoft FreeHand](phase11e/upstream/FREEHAND-LICENSE), [Google PLE](phase11e/PLE-LICENSE), [AEGIS](phase49/capabilities/SOURCES.md), [Suderman](phase49/SUDERMAN-LICENSE) and [websockets](phase49/WEBSOCKETS-LICENSE).
 
-The G7 competition implementation uses Google Research’s custom-openai sample and substantial code from Omar Mohamed’s [Veritas PLE v2.5](https://github.com/omar7550/veritas-ple/tree/49e54970f36126b6e6391a114947218da64dd4b3). See the [selected submission revision](https://github.com/farrz901-art/farrz-ple/tree/b3e262b15063276792fa9aa1c841ee70169dba6a) for the executable, attribution and Kit commands.
+The G7 competition implementation uses Google Research’s custom-openai sample and substantial code from Omar Mohamed’s [Veritas PLE v2.5](https://github.com/omar7550/veritas-ple/tree/49e54970f36126b6e6391a114947218da64dd4b3). See the [selected submission revision](https://github.com/farrz901-art/farrz-ple/tree/174b4ce42b91d7227e9a0f3cf7af9da20a74eb46) for the executable, attribution and Kit commands.
 
 ## Why 25 individual rows?
 
 Four application exports contained private-key markers in database snapshots. We excluded their individual records from both repositories. Only aggregate statistics include them. Public tables can reproduce the disclosed 25-task subset. The 29-task aggregates require the withheld observations. The archive contains no original task packages, raw trajectories or subscription configuration.
 
 The competition export also uses one later successful routing attempt. With four missing tasks counted as zero its local mean is **0.469755 over 29**. [Compare all three selection rules](LIMITATIONS.md)
+
+## What we left for future work
+
+Time and funding limited how far we could take this research. The competition harness chooses a reasoning level at the start of each task. We did not get to test whether an agent could adjust that level as it works, using the quality of the current design, the risk of violating a constraint and the likely benefit of another round of computation. We also left other approaches to physics-based reasoning for future work.
